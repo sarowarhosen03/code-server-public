@@ -49,3 +49,4 @@ services:
       - "9000:9000"
      volumes:
         - ./backend/database.sqlite:/app/database.sqlite
+     restart: unless-stopped
