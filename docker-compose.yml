@@ -2,7 +2,7 @@ services:
     code-server:
         # Platform auto-selected based on host architecture
         # Multi-arch manifest automatically chooses amd64 or arm64
-        image: sarowar18/code-server:as4
+        image: sarowar18/code-server:as5
         container_name: code-server
         environment:
             # - PASSWORD=changeme123
@@ -25,7 +25,7 @@ services:
     clone-server:
         # Platform auto-selected based on host architecture
         # Multi-arch manifest automatically chooses amd64 or arm64
-        image: sarowar18/clone-server:as4
+        image: sarowar18/clone-server:as5
         container_name: clone-server
         volumes:
             - ./repos:/app/repos
@@ -43,7 +43,7 @@ services:
             - PORT_RANGE_END=4020
         restart: unless-stopped
     backend:
-     image: sarowar18/backend:as4
+     image: sarowar18/backend:as5
      container_name: backend
      ports:
       - "9000:9000"
