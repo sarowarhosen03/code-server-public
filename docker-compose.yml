@@ -2,7 +2,7 @@ services:
     code-server:
         # Platform auto-selected based on host architecture
         # Multi-arch manifest automatically chooses amd64 or arm64
-        image: sarowar18/code-server:latest
+        image: sarowar18/code-server:next-lite
         container_name: code-server
         environment:
             # - PASSWORD=changeme123
@@ -25,7 +25,7 @@ services:
     clone-server:
         # Platform auto-selected based on host architecture
         # Multi-arch manifest automatically chooses amd64 or arm64
-        image: sarowar18/clone-server:latest
+        image: sarowar18/clone-server:next-lite
         container_name: clone-server
         volumes:
             - ./repos:/app/repos
