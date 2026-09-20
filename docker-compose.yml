@@ -7,7 +7,7 @@ services:
         environment:
             # - PASSWORD=changeme123
             - auth=none
-            - VSCODE_PROXY_URI=http://localhost:4040/proxy?url=http://localhost:{{port}}
+            - VSCODE_PROXY_URI=http://localhost:4040/proxy/{{port}}/
             - PORT=4080
             - CODE_INTERNAL_PORT=4081
             - PORT_RANGE_START=4000
@@ -22,6 +22,7 @@ services:
             - "4000-4020:4000-4020"
             - "4090:4090"
         restart: unless-stopped
+
     clone-server:
         # Platform auto-selected based on host architecture
         # Multi-arch manifest automatically chooses amd64 or arm64
@@ -29,12 +30,9 @@ services:
         container_name: clone-server
         volumes:
             - ./repos:/app/repos
-            - ~/.ssh:/root/.ssh:ro
         ports:
             - "4040:4040"
         environment:
-            - SSH_AUTH_SOCK=/tmp/ssh-agent.sock
-            - GITHUB_TOKEN=${GITHUB_TOKEN}
             - PORT=4040
             - PUBLIC_PORT=4000
             - CODE_SERVER_PORT=4080
